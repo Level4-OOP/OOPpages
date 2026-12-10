@@ -11,20 +11,22 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #060a14;
       color: #f8fafc;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 24px;
     }
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
+      margin: 0 auto;
       background-color: #0b1120;
       border-radius: 16px;
       border: 1px solid #1e293b;
@@ -35,12 +37,12 @@
     header {
       text-align: center;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 22px;
-      margin-bottom: 30px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
     }
 
     header h1 {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       margin-bottom: 8px;
@@ -52,188 +54,90 @@
       color: #94a3b8;
     }
 
+    /* Quick Jump Navigation Bar */
+    .session-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 34px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .session-nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 7px 13px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .session-nav a:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      background-color: #131f38;
+    }
+
+    /* Session Sections */
+    .session-block {
+      margin-bottom: 42px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #1e293b;
+      scroll-margin-top: 20px;
+    }
+
+    .session-block:last-of-type {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .session-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .session-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-live {
+      background-color: rgba(74, 222, 128, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+
+    .badge-upcoming {
+      background-color: rgba(251, 191, 36, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    /* 3-Column Card Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
     .card {
-      background-color: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 28px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 330px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card-tutorial:hover {
-      border-color: #38bdf8;
-      box-shadow: 0 14px 24px -8px rgba(56, 189, 248, 0.25);
-    }
-
-    .card-lecture:hover {
-      border-color: #4ade80;
-      box-shadow: 0 14px 24px -8px rgba(74, 222, 128, 0.25);
-    }
-
-    .card-practical:hover {
-      border-color: #f87171;
-      box-shadow: 0 14px 24px -8px rgba(248, 113, 113, 0.25);
-    }
-
-    .icon-frame {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 18px auto;
-      border-radius: 14px;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-frame img {
-      width: 76px;
-      height: 76px;
-      border-radius: 10px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .icon-tutorial {
-      background: rgba(56, 189, 248, 0.1);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
-    }
-
-    .icon-lecture {
-      background: rgba(74, 222, 128, 0.1);
-      border: 2px solid #4ade80;
-      box-shadow: 0 0 16px rgba(74, 222, 128, 0.25);
-    }
-
-    .icon-practical {
-      background: rgba(248, 113, 113, 0.1);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 16px rgba(248, 113, 113, 0.25);
-    }
-
-    .card h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .title-tutorial { color: #38bdf8; }
-    .title-lecture { color: #4ade80; }
-    .title-practical { color: #f87171; }
-
-    .card p {
-      font-size: 0.92rem;
-      color: #94a3b8;
-      line-height: 1.55;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #ffffff;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-tutorial {
-      background-color: #0284c7;
-      border: 1px solid #38bdf8;
-    }
-    .btn-tutorial:hover { background-color: #0369a1; }
-
-    .btn-lecture {
-      background-color: #15803d;
-      border: 1px solid #4ade80;
-    }
-    .btn-lecture:hover { background-color: #166534; }
-
-    .btn-practical {
-      background-color: #b91c1c;
-      border: 1px solid #f87171;
-    }
-    .btn-practical:hover { background-color: #991b1b; }
-  </style>
-</head>
-<body>
-
-  <main class="container">
-    <header>
-      <h1>Object-Oriented Programming (OOP) — Learning Activities</h1>
-      <p>Select an activity below to launch your weekly materials, videos, and tutorials</p>
-    </header>
-
-    <section class="grid">
-      <!-- Tutorial Card -->
-      <article class="card card-tutorial">
-        <div>
-          <a href="https://github.com/Level4-OOP/OOPtutorials" target="_blank" rel="noopener noreferrer" aria-label="Go to Tutorial">
-            <div class="icon-frame icon-tutorial">
-              <img src="TutorialLogoSmall.jpeg" alt="Tutorial Logo">
-            </div>
-          </a>
-          <h2 class="title-tutorial">Tutorial</h2>
-          <p>Access GitHub tutorial sheets, coding tasks, and collaborative exercises.</p>
-        </div>
-        <a class="btn btn-tutorial" href="https://github.com/Level4-OOP/OOPtutorials" target="_blank" rel="noopener noreferrer">
-          Go to Tutorial &rarr;
-        </a>
-      </article>
-
-      <!-- Lecture Card -->
-      <article class="card card-lecture">
-        <div>
-          <a href="https://leedsbeckettreplay.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0502feb1-3d4b-4e16-b03b-ace100aeb338" target="_blank" rel="noopener noreferrer" aria-label="Watch Lecture Video">
-            <div class="icon-frame icon-lecture">
-              <img src="LectureLogoSmall.jpeg" alt="Lecture Logo">
-            </div>
-          </a>
-          <h2 class="title-lecture">Lecture</h2>
-          <p>Watch the recorded Panopto video lecture covering theory, patterns, and concepts.</p>
-        </div>
-        <a class="btn btn-lecture" href="https://leedsbeckettreplay.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0502feb1-3d4b-4e16-b03b-ace100aeb338" target="_blank" rel="noopener noreferrer">
-          Watch Lecture Video &rarr;
-        </a>
-      </article>
-
-      <!-- Practical Card -->
-      <article class="card card-practical">
-        <div>
-          <a href="https://my.leedsbeckett.ac.uk/webapps/api-gateway/oauth2/authorizationcode?response_type=code&client_id=026deaab-3ea7-4fc3-b041-3affc3d09a7c&redirect_uri=https%3A%2F%2Fleedsbeckettreplay.cloud.panopto.eu%2FPanopto%2FPages%2FAuth%2FLogin.aspx%3Finstance%3Dmy-prod-lti%26ReturnUrl%3D%252fPanopto%252fPages%252fViewer.aspx%253fid%253d43d2304d-cd03-4eca-8f13-b3da00fff966%26AllowBounce%3Dtrue" target="_blank" rel="noopener noreferrer" aria-label="Open Practical">
-            <div class="icon-frame icon-practical">
-              <img src="PracticalLogoSmall.jpeg" alt="Practical Logo">
-            </div>
-          </a>
-          <h2 class="title-practical">Practical</h2>
-          <p>Launch the hands-on programming practical video on Panopto.</p>
-        </div>
-        <a class="btn btn-practical" href="https://my.leedsbeckett.ac.uk/webapps/api-gateway/oauth2/authorizationcode?response_type=code&client_id=026deaab-3ea7-4fc3-b041-3affc3d09a7c&redirect_uri=https%3A%2F%2Fleedsbeckettreplay.cloud.panopto.eu%2FPanopto%2FPages%2FAuth%2FLogin.aspx%3Finstance%3Dmy-prod-lti%26ReturnUrl%3D%252fPanopto%252fPages%252fViewer.aspx%253fid%253d43d2304d-cd03-4eca-8f13-b3da00fff966%26AllowBounce%3Dtrue" target="_blank" rel="noopener noreferrer">
-          Open Practical &rarr;
-        </a>
-      </article>
-    </section>
-  </main>
-
-</body>
-</html>
+      background-color: #0
