@@ -5,139 +5,426 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COMP426 — Object-Oriented Programming (OOP)</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #060a14;
       color: #f8fafc;
-      min-height: 100vh;
       padding: 24px;
     }
-
     .container {
-      width: 100%;
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       background-color: #0b1120;
       border-radius: 16px;
       border: 1px solid #1e293b;
       padding: 32px;
-      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
     }
-
     header {
       text-align: center;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 24px;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
-      color: #f8fafc;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      color: #94a3b8;
-    }
-
-    /* Quick Jump Navigation Bar */
-    .session-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 34px;
       padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    header p { color: #94a3b8; font-size: 0.95rem; }
+
+    .session {
+      margin-bottom: 36px;
+      padding-bottom: 30px;
       border-bottom: 1px solid #1e293b;
     }
+    .session:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
-    .session-nav a {
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      background-color: #0f172a;
-      border: 1px solid #1e293b;
-      padding: 7px 13px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .session-nav a:hover {
-      border-color: #38bdf8;
-      color: #38bdf8;
-      background-color: #131f38;
-    }
-
-    /* Session Sections */
-    .session-block {
-      margin-bottom: 42px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid #1e293b;
-      scroll-margin-top: 20px;
-    }
-
-    .session-block:last-of-type {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .session-header {
+    .session-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
     }
+    .session-top h2 { font-size: 1.3rem; }
 
-    .session-header h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .badge {
+    .tag-live {
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-live {
-      background-color: rgba(74, 222, 128, 0.12);
       color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
       border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
-
-    .badge-upcoming {
-      background-color: rgba(251, 191, 36, 0.12);
+    .tag-uc {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    /* 3-Column Card Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
-
     .card {
-      background-color: #0
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      margin: 0 auto 12px auto;
+      display: block;
+    }
+    .img-tut { border: 2px solid #38bdf8; }
+    .img-lec { border: 2px solid #4ade80; }
+    .img-pra { border: 2px solid #f87171; }
+
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .c-tut { color: #38bdf8; }
+    .c-lec { color: #4ade80; }
+    .c-pra { color: #f87171; }
+
+    .card p { font-size: 0.88rem; color: #94a3b8; margin-bottom: 18px; line-height: 1.45; }
+
+    .btn {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .btn-tut { background-color: #0284c7; border: 1px solid #38bdf8; }
+    .btn-lec { background-color: #15803d; border: 1px solid #4ade80; }
+    .btn-pra { background-color: #b91c1c; border: 1px solid #f87171; }
+    .btn-uc  { background-color: #1e293b; border: 1px dashed #64748b; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>COMP426 — Object-Oriented Programming (OOP)</h1>
+      <p>Weekly Tutorials, Recorded Lectures, and Practical Exercises</p>
+    </header>
+
+    <!-- SESSION 1 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 1: Introduction</h2>
+        <span class="tag-live">Available</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="https://github.com/Level4-OOP/OOPtutorials" target="_blank" rel="noopener noreferrer"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Access GitHub tutorial sheets, coding tasks, and exercises.</p>
+          </div>
+          <a class="btn btn-tut" href="https://github.com/Level4-OOP/OOPtutorials" target="_blank" rel="noopener noreferrer">Go to Tutorial &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="https://leedsbeckettreplay.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0502feb1-3d4b-4e16-b03b-ace100aeb338" target="_blank" rel="noopener noreferrer"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Watch the recorded Panopto lecture covering introduction concepts.</p>
+          </div>
+          <a class="btn btn-lec" href="https://leedsbeckettreplay.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=0502feb1-3d4b-4e16-b03b-ace100aeb338" target="_blank" rel="noopener noreferrer">Watch Lecture Video &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="https://my.leedsbeckett.ac.uk/webapps/api-gateway/oauth2/authorizationcode?response_type=code&client_id=026deaab-3ea7-4fc3-b041-3affc3d09a7c&redirect_uri=https%3A%2F%2Fleedsbeckettreplay.cloud.panopto.eu%2FPanopto%2FPages%2FAuth%2FLogin.aspx%3Finstance%3Dmy-prod-lti%26ReturnUrl%3D%252fPanopto%252fPages%252fViewer.aspx%253fid%253d43d2304d-cd03-4eca-8f13-b3da00fff966%26AllowBounce%3Dtrue" target="_blank" rel="noopener noreferrer"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Launch the hands-on programming practical video on Panopto.</p>
+          </div>
+          <a class="btn btn-pra" href="https://my.leedsbeckett.ac.uk/webapps/api-gateway/oauth2/authorizationcode?response_type=code&client_id=026deaab-3ea7-4fc3-b041-3affc3d09a7c&redirect_uri=https%3A%2F%2Fleedsbeckettreplay.cloud.panopto.eu%2FPanopto%2FPages%2FAuth%2FLogin.aspx%3Finstance%3Dmy-prod-lti%26ReturnUrl%3D%252fPanopto%252fPages%252fViewer.aspx%253fid%253d43d2304d-cd03-4eca-8f13-b3da00fff966%26AllowBounce%3Dtrue" target="_blank" rel="noopener noreferrer">Open Practical &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 2 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 2: Sequence</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial exercises for sequential execution, variables, and expressions.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 2.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 3 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 3: Selection and Iteration</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on conditional branching and loops in Java.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 3.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 4 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 4: Classes and Objects</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on designing classes, fields, constructors, and instances.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 4.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 5 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 5: Methods and Parameters</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on method signatures, return types, and parameter passing.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 5.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 6 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 6: Inheritance</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on class hierarchies, superclasses, and extending classes.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 6.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 7 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 7: Polymorphism</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on method overriding, interfaces, and dynamic dispatch.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 7.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 8 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 8: Arrays and Array Lists</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on fixed-size arrays, ArrayList collections, and iteration.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 8.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION 9 -->
+    <section class="session">
+      <div class="session-top">
+        <h2>Session 9: Exceptions</h2>
+        <span class="tag-uc">Under Construction</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-tut" src="TutorialLogoSmall.jpeg" alt="Tutorial"></a>
+            <h3 class="c-tut">Tutorial</h3>
+            <p>Tutorial tasks on try-catch blocks, exception handling, and defensive code.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-lec" src="LectureLogoSmall.jpeg" alt="Lecture"></a>
+            <h3 class="c-lec">Lecture</h3>
+            <p>Recorded Panopto lecture video for Session 9.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+        <div class="card">
+          <div>
+            <a href="under-construction.html"><img class="img-pra" src="PracticalLogoSmall.jpeg" alt="Practical"></a>
+            <h3 class="c-pra">Practical</h3>
+            <p>Hands-on coding practical video and walkthrough.</p>
+          </div>
+          <a class="btn btn-uc" href="under-construction.html">Under Construction</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
